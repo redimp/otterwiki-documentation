@@ -51,7 +51,8 @@ flag can be set. Users with the `ADMIN` flag can edit (and approve) other users.
 | `SIDEBAR_MENUTREE_MODE` | `'SORTED'` | Mode of the sidebar page index, see below. |
 | `SIDEBAR_MENUTREE_MAXDEPTH` | `''` | Limit the depth of the pages displayed to any number; leave empty for unlimited. |
 | `SIDEBAR_MENUTREE_FOCUS` | `'SUBTREE'` | Set to `'SUBTREE'` to focus the page index on the current subtree, or `'OFF'` to always display all pages. |
-| `SIDEBAR_MENUTREE_IGNORE_CASE` | `False` | Set to `True` to sort pages case-insensitively. Only takes effect when `RETAIN_PAGE_NAME_CASE` is enabled. |
+| `SIDEBAR_MENUTREE_IGNORE_CASE` | `False` | Set to `True` to sort pages case-insensitively. Only takes effect when `RETAIN_PAGE_NAME_CASE` is enabled. Has no effect when `PAGE_INDEX_NATURAL_SORT` is enabled. |
+| `PAGE_INDEX_NATURAL_SORT` | `False` | Set to `True` to sort pages case-insensitively with numbers in numeric order, e.g. `Page 1`, `Page 2`, `Page 10` instead of `Page 1`, `Page 10`, `Page 2`. Applies to the sidebar page index, the page index and the `{{PageIndex}}` embedding. See below. |
 | `SIDEBAR_SHORTCUTS` | `'home pageindex createpage'` | Space-separated list of shortcuts shown in the sidebar. Available values: `home`, `pageindex`, `changelog`, `createpage`. Shortcuts not listed remain accessible via the `⋮` menu. |
 
 For `SIDEBAR_MENUTREE_MODE` pick one of
@@ -61,6 +62,8 @@ For `SIDEBAR_MENUTREE_MODE` pick one of
 - `DIRECTORIES_GROUPED` directories and pages, with directories grouped first
 - `DIRECTORIES_ONLY` list directories only
 
+With `PAGE_INDEX_NATURAL_SORT` enabled, runs of white space count as a single space and `_` is treated like `.`, so `Page 2.1`, `Page 2_2` and `Page 2.10` sort in that order. Directories are not listed first, except in the `DIRECTORIES_GROUPED` mode, which keeps them first and sorts each group naturally.
+
 ### Content and Editing Preferences
 
 | Variable                | Default    | Description    |
@@ -68,7 +71,8 @@ For `SIDEBAR_MENUTREE_MODE` pick one of
 | `COMMIT_MESSAGE` | `'REQUIRED'` | Controls commit message behaviour: `'REQUIRED'` forces the user to enter one, `'OPTIONAL'` allows empty messages, `'DISABLED'` always uses the default commit message without prompting |
 | `DEFAULT_COMMIT_MESSAGE` | `''` | Default commit message used when `COMMIT_MESSAGE` is `'DISABLED'` or left empty when `'OPTIONAL'`. Supports `strftime` [format codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes); additionally `%P` is replaced with the page name. |
 | `RETAIN_PAGE_NAME_CASE` | `False` | Set to `True` to retain case of the page name in the filename used for storing the page |
-| `TREAT_UNDERSCORE_AS_SPACE_FOR_TITLES` | `False` | Set to `True` to replace underscores (`_`) with spaces in page titles, breadcrumbs, and page index |
+| `TREAT_UNDERSCORE_AS_SPACE_FOR_TITLES` | `False` | Set to `True` to replace underscores (`_`) with spaces in page titles, breadcrumbs, and page index. If the first header of a page matches the filename, the header is used as it is. |
+| `TREAT_HYPHEN_AS_SPACE_FOR_TITLES` | `False` | Set to `True` to replace hyphens (`-`) with spaces in page titles, breadcrumbs, and page index, e.g. `page-with-hyphens` is displayed as `Page With Hyphens`. If the first header of a page matches the filename, the header is used as it is, e.g. `# Jean-Luc` in `jean-luc.md`. |
 | `WIKILINK_STYLE` | `''` | Set to `'LINKTITLE'` for `[[WikiPage\|Text to display]]` format, leave empty for `[[Text to display\|WikiPage]]` format (default) |
 | `MAX_FORM_MEMORY_SIZE` | `1000000` | The maximum size of a submitted form, see the [Flask documentation](https://flask.palletsprojects.com/en/stable/config/#MAX_FORM_MEMORY_SIZE). Increase this if you have really large pages to edit and save. |
 
